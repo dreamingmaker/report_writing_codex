@@ -1,0 +1,183 @@
+{
+  "style": {
+    "role_styles": {
+      "front_cover": {
+        "pp": "52",
+        "cp": "92",
+        "sample": "의     결",
+        "leading_spaces": 0
+      },
+      "agency": {
+        "pp": "57",
+        "cp": "100",
+        "sample": "국 민 권 익 위 원 회",
+        "leading_spaces": 0
+      },
+      "decision_word": {
+        "pp": "57",
+        "cp": "101",
+        "sample": "의   결",
+        "leading_spaces": 0
+      },
+      "front_label": {
+        "pp": "59",
+        "cp": "103",
+        "sample": "의안번호  제2024 - 657호",
+        "leading_spaces": 0
+      },
+      "front_target": {
+        "pp": "60",
+        "cp": "105",
+        "sample": "대상기관  보건복지부, 국민건강보험공단",
+        "leading_spaces": 0
+      },
+      "front_heading": {
+        "pp": "62",
+        "cp": "103",
+        "sample": "주   문",
+        "leading_spaces": 0
+      },
+      "front_body": {
+        "pp": "59",
+        "cp": "106",
+        "sample": "‘장기요양요원 보호 및 장기요양기관 부담 완화 방안’을 별지와 같이 ｢부패방지 및 국민권익위원회의 설치와 운영에 관한 법률｣ 제47조 규정에 따",
+        "leading_spaces": 2
+      },
+      "front_reason": {
+        "pp": "58",
+        "cp": "103",
+        "sample": "별지와 같다.",
+        "leading_spaces": 4
+      },
+      "front_close": {
+        "pp": "63",
+        "cp": "108",
+        "sample": "이에 주문과 같이 의결한다.",
+        "leading_spaces": 0
+      },
+      "member_chair": {
+        "pp": "129",
+        "cp": "112",
+        "sample": "위 원 장   유 철 환",
+        "leading_spaces": 30
+      },
+      "member": {
+        "pp": "130",
+        "cp": "110",
+        "sample": "위   원   박 종 민",
+        "leading_spaces": 0
+      },
+      "toc": {
+        "pp": "73",
+        "cp": "125",
+        "sample": "Ⅰ. 추진 배경 1  Ⅱ. 제도 현황  Ⅲ. 현황 및 문제점 분석    1. 장기요양요원에 대한 수급자 등의 인권침해     2. 장기요양시설에",
+        "leading_spaces": 2
+      },
+      "section_heading": {
+        "pp": "131",
+        "cp": "126",
+        "sample": "Ⅰ. 추진 배경 1",
+        "leading_spaces": 2
+      },
+      "h2": {
+        "pp": "26",
+        "cp": "23",
+        "sample": "□ 추진배경",
+        "leading_spaces": 0
+      },
+      "body": {
+        "cp": "761",
+        "pp": "762",
+        "leading_spaces": 1,
+        "source": "user",
+        "sample": "user-edited:body"
+      },
+      "body_sub": {
+        "pp": "149",
+        "cp": "37",
+        "sample": "- 「노인장기요양보험법」의 적용을 받으며, 심신상태 및 장기요양이 필요한 정도 등에 따라 등급판정(1~5등급, 인지지원 등급)",
+        "leading_spaces": 3
+      },
+      "note": {
+        "cp": "763",
+        "pp": "764",
+        "leading_spaces": 4,
+        "source": "user",
+        "sample": "user-edited:note"
+      },
+      "attach": {
+        "pp": "0",
+        "cp": "27",
+        "sample": "붙임장기요양요원지원센터 운영 현황",
+        "leading_spaces": 0
+      },
+      "l3_heading": {
+        "pp": "245",
+        "cp": "11",
+        "sample": "가. 침실",
+        "leading_spaces": 2
+      },
+      "front_date": {
+        "pp": "65",
+        "cp": "108",
+        "sample": "2024년 12월 9일",
+        "leading_spaces": 0
+      },
+      "spacer": {
+        "pp": "135",
+        "cp": "6",
+        "sample": "fallback:body",
+        "leading_spaces": 0
+      },
+      "table_title": {
+        "pp": "80",
+        "cp": "146",
+        "sample": "fallback:note",
+        "leading_spaces": 0
+      }
+    },
+    "preset": "reference_decision",
+    "header_patch": [
+      {
+        "kind": "charPr",
+        "new_id": "761",
+        "definition_xml": "<hh:charPr id=\"761\" height=\"1500\" textColor=\"#000000\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"4\" latin=\"4\" hanja=\"4\" japanese=\"4\" other=\"4\" symbol=\"4\" user=\"4\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/></hh:charPr>",
+        "purpose": "body — HTML proof 사용자 편집(15pt/맑은 고딕)",
+        "used_by_role": [
+          "body"
+        ],
+        "source": "user_html_proof"
+      },
+      {
+        "kind": "paraPr",
+        "new_id": "762",
+        "definition_xml": "<hh:paraPr id=\"762\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\"><hh:align horizontal=\"JUSTIFY\" vertical=\"BASELINE\"/><hh:margin><hh:intent value=\"-2970\" unit=\"HWPUNIT\"/><hh:left value=\"0\" unit=\"HWPUNIT\"/><hh:right value=\"0\" unit=\"HWPUNIT\"/><hh:prev value=\"0\" unit=\"HWPUNIT\"/><hh:next value=\"0\" unit=\"HWPUNIT\"/></hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"160\" unit=\"HWPUNIT\"/></hh:paraPr>",
+        "purpose": "body — 정렬 JUSTIFY / 들여쓰기 -29.7pt",
+        "used_by_role": [
+          "body"
+        ],
+        "source": "user_html_proof"
+      },
+      {
+        "kind": "charPr",
+        "new_id": "763",
+        "definition_xml": "<hh:charPr id=\"763\" height=\"1100\" textColor=\"#1a5fb4\" shadeColor=\"none\" useFontSpace=\"0\" useKerning=\"0\" symMark=\"NONE\" borderFillIDRef=\"2\"><hh:fontRef hangul=\"4\" latin=\"4\" hanja=\"4\" japanese=\"4\" other=\"4\" symbol=\"4\" user=\"4\"/><hh:ratio hangul=\"100\" latin=\"100\" hanja=\"100\" japanese=\"100\" other=\"100\" symbol=\"100\" user=\"100\"/></hh:charPr>",
+        "purpose": "note — HTML proof 사용자 편집(11pt/맑은 고딕)",
+        "used_by_role": [
+          "note"
+        ],
+        "source": "user_html_proof"
+      },
+      {
+        "kind": "paraPr",
+        "new_id": "764",
+        "definition_xml": "<hh:paraPr id=\"764\" tabPrIDRef=\"0\" condense=\"0\" fontLineHeight=\"0\" snapToGrid=\"1\" suppressLineNumbers=\"0\" checked=\"0\"><hh:align horizontal=\"LEFT\" vertical=\"BASELINE\"/><hh:margin><hh:intent value=\"-2200\" unit=\"HWPUNIT\"/><hh:left value=\"0\" unit=\"HWPUNIT\"/><hh:right value=\"0\" unit=\"HWPUNIT\"/><hh:prev value=\"0\" unit=\"HWPUNIT\"/><hh:next value=\"0\" unit=\"HWPUNIT\"/></hh:margin><hh:lineSpacing type=\"PERCENT\" value=\"150\" unit=\"HWPUNIT\"/></hh:paraPr>",
+        "purpose": "note — 정렬 LEFT / 들여쓰기 -22.0pt",
+        "used_by_role": [
+          "note"
+        ],
+        "source": "user_html_proof"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"C:\\\\Users\\\\user\\\\Desktop\\\\개인사항\\\\멀티에이전트_창의제안\\\\\")"
+    ]
+  }
+}

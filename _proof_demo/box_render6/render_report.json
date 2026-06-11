@@ -1,0 +1,49 @@
+{
+  "input": "C:\\Users\\user\\Desktop\\개인사항\\구글드라이브\\250529 권익위\\보고서 작성 실습\\멀티에이전트_v15_codex\\_proof_demo\\box_test6.hwpx",
+  "output_dir": "C:\\Users\\user\\Desktop\\개인사항\\구글드라이브\\250529 권익위\\보고서 작성 실습\\멀티에이전트_v15_codex\\_proof_demo\\box_render6",
+  "started_at": "2026-06-02T23:40:38",
+  "finished_at": "2026-06-02T23:40:39",
+  "pdf_path": "C:\\Users\\user\\Desktop\\개인사항\\구글드라이브\\250529 권익위\\보고서 작성 실습\\멀티에이전트_v15_codex\\_proof_demo\\box_render6\\box_test6.pdf",
+  "image_paths": [
+    "C:\\Users\\user\\Desktop\\개인사항\\구글드라이브\\250529 권익위\\보고서 작성 실습\\멀티에이전트_v15_codex\\_proof_demo\\box_render6\\pages\\page_0001.png"
+  ],
+  "attempts": [
+    {
+      "name": "ensure airun-hwp",
+      "ok": true,
+      "detail": "import ok: airun_hwp"
+    },
+    {
+      "name": "render PDF/SVG with rhwp-python",
+      "ok": true,
+      "detail": "rhwp-python rendered PDF/SVG: pages=1, pdf_size=40342, svg_count=1"
+    },
+    {
+      "name": "render PDF pages to PNG",
+      "ok": true,
+      "detail": "rendered 1 page images"
+    }
+  ],
+  "validation": {
+    "pdf_exists": true,
+    "pdf_size": 40342,
+    "pdf_page_count": 1,
+    "image_count": 1,
+    "images": [
+      {
+        "path": "C:\\Users\\user\\Desktop\\개인사항\\구글드라이브\\250529 권익위\\보고서 작성 실습\\멀티에이전트_v15_codex\\_proof_demo\\box_render6\\pages\\page_0001.png",
+        "exists": true,
+        "width": 1764,
+        "height": 2495,
+        "mean": 252.34381075075322,
+        "stddev": 23.438058035193308,
+        "nonblank": true
+      }
+    ],
+    "nonblank_images": 1,
+    "passed": true,
+    "pdf_magic_ok": true
+  },
+  "vision": null,
+  "status": "passed"
+}

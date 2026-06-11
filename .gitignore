@@ -1,0 +1,36 @@
+# Multi-Agent Project — gitignore
+# v15+ HWPX-080: 백업/아카이브/캐시 제외
+
+# 백업·아카이브
+_archive/
+*.backup_*.py
+*.backup_v*.json
+*.bak
+
+# Node
+node_modules/
+
+# Python 캐시
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 환경
+.env
+.env.local
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

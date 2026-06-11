@@ -1,0 +1,28 @@
+{
+  "source_json": "?",
+  "output_hwpx": "nobox.hwpx",
+  "reference_hwpx": null,
+  "created_at": "2026-06-02T23:44:47",
+  "page_count_known": false,
+  "total_pages": 0,
+  "changed_pages": [],
+  "unresolved_items": [
+    {
+      "json_path": "$.sections[0]",
+      "chapter_id": null,
+      "heading": "배경",
+      "reason": "렌더링 전에는 실제 페이지 번호 확정 불가",
+      "required_next_agent": "checker",
+      "needs_checker": true
+    },
+    {
+      "json_path": "$.sections[0].tables[0]",
+      "chapter_id": null,
+      "heading": "배경 > 현황",
+      "reason": "표 레이아웃·넘침 검수 필요",
+      "required_next_agent": "checker",
+      "needs_checker": true
+    }
+  ],
+  "comment": "v13+ IMP-008: 렌더링 전에는 페이지 번호 확정 불가. 체커가 render_hwpx.py 실행 후 본 보고서의 changed_pages를 page_count_known=true로 갱신해야 함."
+}

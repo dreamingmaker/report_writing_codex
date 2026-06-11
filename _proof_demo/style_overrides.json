@@ -1,0 +1,8 @@
+{
+  "_meta": {"template": "(의결서) 제2024-657호...", "source": "사용자 HTML 편집 모사"},
+  "roles": {
+    "body": {"height": 15, "bold": false, "font": "맑은 고딕", "color": "#000000", "align": "JUSTIFY", "linespacing": 160, "intent": -29.7, "left": 0, "leading": 1, "added": false},
+    "note": {"height": 11, "bold": false, "font": "맑은 고딕", "color": "#1a5fb4", "align": "LEFT", "linespacing": 150, "intent": -22.0, "left": 0, "leading": 4, "added": false}
+  },
+  "custom_fonts": []
+}

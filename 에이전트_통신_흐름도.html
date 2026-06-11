@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>국민권익위 의결서 멀티에이전트 시스템 v14 — 에이전트 통신 흐름도</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: "맑은 고딕", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 0; padding: 0;
+  background: #f5f7fa;
+  color: #222;
+  line-height: 1.6;
+}
+header {
+  background: linear-gradient(135deg, #1f3a5f 0%, #2c5a8c 100%);
+  color: #fff;
+  padding: 30px 40px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+header h1 { margin: 0; font-size: 26px; }
+header .sub { font-size: 14px; opacity: 0.85; margin-top: 6px; }
+nav {
+  position: sticky; top: 0;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  padding: 12px 40px;
+  z-index: 100;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+nav a {
+  display: inline-block;
+  color: #2c5a8c;
+  text-decoration: none;
+  margin-right: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+nav a:hover { background: #e8f0f8; }
+main { max-width: 1400px; margin: 0 auto; padding: 30px 40px 60px; }
+section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+h2 {
+  color: #1f3a5f;
+  border-bottom: 2px solid #2c5a8c;
+  padding-bottom: 8px;
+  margin-top: 0;
+  font-size: 20px;
+}
+h3 {
+  color: #3d6fa8;
+  font-size: 16px;
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+.intro { background: #eef4fb; border-left: 4px solid #2c5a8c; padding: 14px 18px; margin: 16px 0; border-radius: 4px; }
+.callout {
+  background: #fff8e1;
+  border-left: 4px solid #f59e0b;
+  padding: 12px 16px;
+  margin: 12px 0;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.callout-blue { background: #e3f2fd; border-left-color: #2196f3; }
+.callout-red { background: #ffebee; border-left-color: #d32f2f; }
+.callout-green { background: #e8f5e9; border-left-color: #43a047; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  margin: 12px 0;
+}
+th, td {
+  border: 1px solid #d0d7e0;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #2c5a8c;
+  color: #fff;
+  font-weight: 600;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+code {
+  background: #f0f3f7;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: Consolas, "Cascadia Code", Monaco, monospace;
+  font-size: 12px;
+  color: #c83b7c;
+}
+.mermaid {
+  text-align: center;
+  background: #fafbfd;
+  padding: 16px;
+  border-radius: 6px;
+  margin: 14px 0;
+  overflow-x: auto;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-right: 4px;
+}
+.b-critical { background: #ffebee; color: #c62828; }
+.b-orch     { background: #e3f2fd; color: #1565c0; }
+.b-data     { background: #fff3e0; color: #e65100; }
+.b-write    { background: #f3e5f5; color: #6a1b9a; }
+.b-hwpx     { background: #e8f5e9; color: #2e7d32; }
+.b-shared   { background: #fce4ec; color: #ad1457; }
+.b-file     { background: #e0f7fa; color: #00695c; }
+.b-msg      { background: #fff9c4; color: #827717; }
+.b-user     { background: #ffe0b2; color: #bf360c; }
+
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; padding: 10px; background: #f8fafc; border-radius: 6px; margin-bottom: 12px; }
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-box { width: 14px; height: 14px; border-radius: 3px; }
+footer { text-align: center; color: #6c757d; font-size: 12px; padding: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>국민권익위 의결서 멀티에이전트 시스템 v14 — 에이전트 통신 흐름도</h1>
+  <div class="sub">다른 AI/개발자가 본 시스템의 통신 패턴을 이해하고 작업 수행에 활용할 수 있도록 작성된 흐름 문서</div>
+</header>
+
+<nav>
+  <a href="#overview">1. 개요</a>
+  <a href="#agents">2. 에이전트 명세</a>
+  <a href="#channels">3. 통신 채널 3종</a>
+  <a href="#matrix">4. 통신 매트릭스</a>
+  <a href="#workflow">5. 표준 워크플로우</a>
+  <a href="#sequence">6. 시퀀스 다이어그램</a>
+  <a href="#files">7. 파일 기반 통신</a>
+  <a href="#messages">8. 메시지 기반 통신</a>
+  <a href="#statemachine">9. 상태머신</a>
+  <a href="#scenarios">10. 시나리오별 흐름</a>
+  <a href="#helpers">11. 헬퍼 자동 chain</a>
+  <a href="#policy">12. 정책 SoR</a>
+</nav>
+
+<main>
+
+<section id="overview">
+  <h2>1. 시스템 개요</h2>
+  <div class="intro">
+    <strong>구조:</strong> 오케스트레이터 1개 + 역할별 서브 에이전트 11명. <br>
+    <strong>실행 모드:</strong> <span class="badge b-orch">Subagents 모드</span> — 메인(오케스트레이터)이 Agent 도구로 서브를 호출하고 결과(파일)를 수집. <br>
+    <strong>통신 방식:</strong> <span class="badge b-file">파일 기반 (산출물 JSON/MD)</span> + <span class="badge b-msg">메시지 기반 (agent_messages.jsonl)</span> + <span class="badge b-user">사용자 게이트 (AskUserQuestion)</span>. <br>
+    <strong>최종 산출물:</strong> <code>&lt;보고서 폴더&gt;/05_final/final_report.hwpx</code>
+  </div>
+
+  <h3>최상위 흐름 (간소화)</h3>
+  <div class="mermaid">
+flowchart LR
+    U[사용자] -->|요구사항| OR[오케스트레이터]
+    OR -->|grill_me 인터뷰| U
+    OR -->|폴더 생성| FS[보고서 폴더]
+    OR -->|병렬 dispatch| ST[스타일러]
+    OR -->|병렬 dispatch| DA[자료분석가]
+    OR -->|병렬 dispatch| RS[리서처]
+    OR -->|병렬 dispatch| PL[플래너]
+    DA --> SSOT[(SSOT 통합)]
+    RS --> SSOT
+    PL --> SSOT
+    SSOT --> WR[작성자]
+    WR -->|챕터별 검수| U
+    U -->|승인| MO[수정자]
+    MO --> RV[리뷰어/팩트체커]
+    RV --> GR[그래퍼]
+    GR --> CV[컨버터]
+    CV --> CH[체커]
+    CH --> FIN[최종 HWPX]
+    FIN --> U
+
+    classDef agent fill:#e3f2fd,stroke:#1565c0;
+    classDef user fill:#ffe0b2,stroke:#bf360c;
+    classDef data fill:#e0f7fa,stroke:#00695c;
+    class OR,ST,DA,RS,PL,WR,MO,RV,GR,CV,CH agent;
+    class U user;
+    class FS,SSOT,FIN data;
+  </div>
+</section>
+
+<section id="agents">
+  <h2>2. 에이전트 명세 (12명)</h2>
+  <table>
+    <thead>
+      <tr><th>단계</th><th>에이전트</th><th>주 책임</th><th>입력</th><th>출력</th><th>모델 (P-007)</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>0</td><td><strong>통합오케스트레이터</strong></td>
+        <td>전체 dispatch, 사용자 게이트, 재작업 판단</td>
+        <td>사용자 요청, 모든 산출물</td>
+        <td><code>agent_messages.jsonl</code>, <code>context_bridge.{json,md}</code>, <code>requirements_decisions.md</code></td>
+        <td>opus 4.7 / gpt-5.5</td>
+      </tr>
+      <tr>
+        <td>사전</td><td><strong>스타일러</strong></td>
+        <td>샘플 HWPX 분석 → 양식 스타일 추출</td>
+        <td>사용자 HWPX (<code>보고서서식/</code>만, P-031 SoR)</td>
+        <td><code>02_agent_notes/&lt;sample&gt;_style.{md,json}</code></td>
+        <td>sonnet 4.6 / gpt-5.4</td>
+      </tr>
+      <tr>
+        <td>1</td><td><strong>자료분석가</strong></td>
+        <td>원천자료 분석, SSOT 후보 추출 (법령 1차)</td>
+        <td><code>00_sources/</code></td>
+        <td><code>analyst_ssot_candidates.json</code>, <code>source_inventory.json</code>, <code>analyst_open_questions.json</code>, <code>analyst_validation_report.json</code>, <code>analyst_report.md</code></td>
+        <td>opus 4.7 / gpt-5.5</td>
+      </tr>
+      <tr>
+        <td>1b</td><td><strong>리서처</strong></td>
+        <td>외부 자료 수집, 법령 최신성 검증 (P-011)</td>
+        <td>자료분석가 needs_check, 플래너 requests</td>
+        <td><code>external_sources_inventory.json</code>, <code>external_ssot_evidence.json</code>, <code>00_sources/_external/&lt;id&gt;.*</code>, <code>researcher_external_trace.json</code></td>
+        <td>opus 4.7 / gpt-5.5</td>
+      </tr>
+      <tr>
+        <td>2</td><td><strong>플래너</strong></td>
+        <td>목차·지시서·SSOT 스키마·리서치 요청</td>
+        <td>자료분석가 산출, 사용자 인터뷰</td>
+        <td><code>planner_outline.json</code>, <code>planner_instructions.md</code>, <code>ssot_schema.json</code>, <code>planner_research_requests.json</code>, <code>requirements_checklist.md</code></td>
+        <td>opus 4.7 / gpt-5.5</td>
+      </tr>
+      <tr>
+        <td>3</td><td><strong>작성자</strong></td>
+        <td>챕터별 본문 JSON 초안</td>
+        <td><code>ssot_merged.json</code>, planner_instructions, 사용자 챕터 답변</td>
+        <td><code>03_chapter_drafts/draft_chXX_*.json</code>, <code>writer_summary.md</code></td>
+        <td>opus 4.7 / gpt-5.5</td>
+      </tr>
+      <tr>
+        <td>4</td><td><strong>수정자</strong></td>
+        <td>JSON 텍스트 행정 문체 정제</td>
+        <td>작성자 draft, factcheck_corrections, 행정용어 매트릭스</td>
+        <td><code>revised_chXX_*.json</code>, <code>revision_log.md</code></td>
+        <td>opus 4.7 / gpt-5.5</td>
+      </tr>
+      <tr>
+        <td>5</td><td><strong>리뷰어</strong></td>
+        <td>구조·논리·필수항목 검토 (verdict: pass/partial/fail)</td>
+        <td>revised, ssot_merged, agent_messages</td>
+        <td><code>reviewer_findings.{json,md}</code>, <code>user_review_questions.json</code></td>
+        <td>opus 4.7 / gpt-5.5</td>
+      </tr>
+      <tr>
+        <td>6</td><td><strong>팩트체커</strong></td>
+        <td>수치·날짜·법령 SSOT 1:1 대조</td>
+        <td>revised, ssot_merged, external_ssot_evidence</td>
+        <td><code>factcheck_corrections.json</code>, <code>factcheck_report.md</code>, <code>factcheck_external_trace.json</code></td>
+        <td>opus 4.7 / gpt-5.5</td>
+      </tr>
+      <tr>
+        <td>8</td><td><strong>그래퍼</strong></td>
+        <td>표 장식 + 차트 후보 → PPT/PNG 제작 (단독)</td>
+        <td>revised 모두, table 데이터</td>
+        <td><code>grapher_patch.json</code>, <code>05_final/charts/&lt;id&gt;.{pptx,png,json}</code></td>
+        <td>opus 4.7 / gpt-5.5</td>
+      </tr>
+      <tr>
+        <td>7</td><td><strong>컨버터</strong></td>
+        <td>final_report.json → HWPX 변환</td>
+        <td><code>05_final/final_report.json</code>, <code>*_style.json</code></td>
+        <td><code>final_report.hwpx</code>, <code>conversion_page_change_report.{json,md}</code>, <code>*_provenance_trace.json</code>, <code>style_mapping_report.md</code></td>
+        <td>sonnet 4.6 / gpt-5.4</td>
+      </tr>
+      <tr>
+        <td>9</td><td><strong>체커</strong></td>
+        <td>HWPX 렌더링 + 단락 품질 검수</td>
+        <td><code>final_report.hwpx</code>, <code>conversion_page_change_report</code></td>
+        <td><code>render_output/render_report.{json,md}</code>, <code>final_report_para_quality.{json,md}</code>, <code>checker_report.md</code>, <code>quality_rounds.md</code></td>
+        <td>sonnet 4.6 / gpt-5.4</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="channels">
+  <h2>3. 통신 채널 3종</h2>
+
+  <div class="callout callout-blue">
+    <strong>중요한 설계 원칙:</strong> 본 시스템은 <strong>에이전트 간 직접 통신을 금지</strong>합니다. 모든 통신은 다음 3가지 채널만 사용:
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>채널</th><th>매체</th><th>용도</th><th>속도</th><th>지속성</th><th>주체</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge b-file">파일 기반</span></td>
+        <td>JSON/MD 산출물</td>
+        <td>구조화된 데이터 · 산출물 전달</td>
+        <td>느림 (다음 단계)</td>
+        <td>영구 (감사 가능)</td>
+        <td>각 에이전트가 자기 폴더에 쓰기 + 다음 에이전트가 read</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-msg">메시지 기반</span></td>
+        <td><code>agent_messages.jsonl</code> (JSON Lines)</td>
+        <td>의사결정·요청·경고·오류 추적 (감사 로그)</td>
+        <td>실시간 append</td>
+        <td>영구 (append-only)</td>
+        <td>모든 에이전트가 <code>append_agent_message.py</code> 헬퍼로 append</td>
+      </tr>
+      <tr>
+        <td><span class="badge b-user">사용자 게이트</span></td>
+        <td>AskUserQuestion + <code>user_qa_log.md</code></td>
+        <td>사용자 결정 (목적·결론·챕터 승인)</td>
+        <td>차단 (사용자 답변 대기)</td>
+        <td>영구 (qa_log)</td>
+        <td>오케스트레이터만 사용자와 직접 대화</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>채널 선택 규칙</h3>
+  <table>
+    <thead><tr><th>상황</th><th>채널</th><th>예시</th></tr></thead>
+    <tbody>
+      <tr><td>큰 산출물(JSON·MD)</td><td>파일 기반</td><td>analyst_ssot_candidates.json (수십 KB)</td></tr>
+      <tr><td>한 줄 의사결정·진행 보고</td><td>메시지 기반</td><td>"SSOT 후보 71건 제출", "수정자 정제 완료"</td></tr>
+      <tr><td>다른 에이전트에 요청</td><td>메시지 기반 + 파일</td><td>"리서처 도움 요청" event_id + 요청 메타 파일</td></tr>
+      <tr><td>경고·오류·warning</td><td>메시지 기반 (kind: warning/error)</td><td>"sha256 mismatch", "단락 품질 위반 3건"</td></tr>
+      <tr><td>사용자 결정</td><td>사용자 게이트</td><td>"챕터 ch01 승인하시겠습니까?"</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="matrix">
+  <h2>4. 통신 매트릭스 (누가 누구에게 무엇을 전달)</h2>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-box" style="background:#e0f7fa"></div>파일 전달</div>
+    <div class="legend-item"><div class="legend-box" style="background:#fff9c4"></div>메시지 이벤트</div>
+    <div class="legend-item"><div class="legend-box" style="background:#ffe0b2"></div>사용자 게이트</div>
+    <div class="legend-item"><div class="legend-box" style="background:#fce4ec"></div>오케스트레이터 dispatch</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>From → To</th>
+        <th>전달 내용</th>
+        <th>매체</th>
+        <th>트리거</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>사용자 → 오케스트레이터</td><td>요구사항 (보고 목적·제목·결론 수위 등 12항목)</td><td><span class="badge b-user">사용자 게이트</span></td><td>grill_me 인터뷰</td></tr>
+      <tr><td>오케스트레이터 → 스타일러</td><td>샘플 HWPX 경로 (<code>보고서서식/</code>만, P-031 SoR)</td><td><span class="badge b-shared">Agent dispatch</span></td><td>트리거: <code>보고서서식/</code>에 HWPX 1건이라도 있으면 의무</td></tr>
+      <tr><td>오케스트레이터 → 자료분석가</td><td><code>00_sources/</code> 경로, source 목록 (P-031: <code>보고서서식/</code> 제외)</td><td><span class="badge b-shared">Agent dispatch</span></td><td>요구사항 확정 후</td></tr>
+      <tr><td>오케스트레이터 → 리서처</td><td>kind:request 이벤트 (선제 needs_check, 플래너 일괄, 작성자 요청형)</td><td><span class="badge b-msg">메시지</span></td><td>3개 트리거 경로 (§A/§B/§C)</td></tr>
+      <tr><td>자료분석가 → 다음 단계</td><td>SSOT 후보 71건, source_inventory, open_questions</td><td><span class="badge b-file">파일</span></td><td>한 번 산출 후 종료</td></tr>
+      <tr><td>자료분석가 → 오케스트레이터</td><td>kind:deliverable "SSOT 후보 N건 제출"</td><td><span class="badge b-msg">메시지</span></td><td>산출 직후</td></tr>
+      <tr><td>리서처 → 다음 단계</td><td>external_sources_inventory, external_ssot_evidence, 00_sources/_external/*</td><td><span class="badge b-file">파일</span></td><td>fetch 완료 후</td></tr>
+      <tr><td>리서처 → 자료분석가 (간접)</td><td>충돌 자동 처리 (merge_external_evidence가 conflicting_values[]에 추가)</td><td><span class="badge b-file">파일</span></td><td>직접 회신 금지, 자동 chain</td></tr>
+      <tr><td>플래너 → 작성자</td><td>planner_outline, planner_instructions, ssot_schema</td><td><span class="badge b-file">파일</span></td><td>사용자 목차 승인 후</td></tr>
+      <tr><td>플래너 → 오케스트레이터 (dispatcher)</td><td>planner_research_requests.json (외부 자료 요청 일괄)</td><td><span class="badge b-file">파일</span></td><td>리서처 dispatch 트리거</td></tr>
+      <tr><td>오케스트레이터 ↔ 사용자</td><td>챕터 검수 요청·승인 (챕터별)</td><td><span class="badge b-user">사용자 게이트</span></td><td>작성자 draft 생성 후 매 챕터</td></tr>
+      <tr><td>작성자 → 수정자</td><td>draft_chXX_*.json (paragraph.provenance[] + chart_candidates 금지)</td><td><span class="badge b-file">파일</span></td><td>사용자 챕터 승인 후</td></tr>
+      <tr><td>작성자 → 리서처 (간접)</td><td>kind:request "리서처 도움 요청 — &lt;주제&gt;"</td><td><span class="badge b-msg">메시지</span></td><td>본문 작성 중 자료 부족</td></tr>
+      <tr><td>수정자 → 리뷰어/팩트체커</td><td>revised_chXX_*.json + diff_chapters.py 검증 결과</td><td><span class="badge b-file">파일</span></td><td>모든 챕터 정제 완료 후</td></tr>
+      <tr><td>리뷰어 → 작성자/수정자 (간접)</td><td>reviewer_findings.json (related: COR-XXX 연결)</td><td><span class="badge b-file">파일</span></td><td>오케스트레이터가 재작성 dispatch</td></tr>
+      <tr><td>팩트체커 → 수정자 (P-024)</td><td>factcheck_corrections.json (chapter_id 분리)</td><td><span class="badge b-file">파일</span></td><td>수정자가 직접 적용</td></tr>
+      <tr><td>팩트체커 → 오케스트레이터</td><td>kind:user_question (trust 충돌·sha256 mismatch)</td><td><span class="badge b-msg">메시지</span></td><td>자동 발행</td></tr>
+      <tr><td>오케스트레이터 → 헬퍼 chain</td><td>merge_chapter_drafts → merge_external_evidence → update_context_bridge</td><td><span class="badge b-shared">자동 chain</span></td><td>각 단계 종료부</td></tr>
+      <tr><td>그래퍼 → 컨버터</td><td>grapher_patch.json + 05_final/charts/&lt;id&gt;.{pptx,png,json}</td><td><span class="badge b-file">파일</span></td><td>1차 pass + 2차 pass</td></tr>
+      <tr><td>컨버터 → 체커</td><td>final_report.hwpx + conversion_page_change_report</td><td><span class="badge b-file">파일</span></td><td>변환 완료 후</td></tr>
+      <tr><td>체커 → 작성자 (auto_quality_round)</td><td>final_report_para_quality.json + promote_chapter_status.py 자동 호출</td><td><span class="badge b-file">파일</span> + <span class="badge b-msg">메시지</span></td><td>단락 품질 위반 발견 시</td></tr>
+      <tr><td>체커 → 사용자</td><td>checker_report.md + render_output/pages/page_XXXX.png</td><td><span class="badge b-file">파일</span></td><td>최종 검수 완료 후</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="workflow">
+  <h2>5. 표준 워크플로우 (전체)</h2>
+
+  <div class="mermaid">
+flowchart TD
+    START([사용자 요청]) --> Q[grill_me 12항목<br/>인터뷰]
+    Q --> FOLDER[보고서 폴더 생성<br/>+ 00_sources/ 자료 복사]
+    FOLDER --> CHECK_HWPX{HWPX<br/>샘플 존재?}
+    CHECK_HWPX -->|yes| STYLER[스타일러 가동<br/>의무]
+    CHECK_HWPX -->|no| SKIP_STYLER[스타일러 skip<br/>decision 이벤트]
+    STYLER --> PARALLEL1
+    SKIP_STYLER --> PARALLEL1
+
+    PARALLEL1[병렬 dispatch] --> ANALYST[자료분석가]
+    PARALLEL1 --> PLANNER[플래너]
+    PARALLEL1 --> RES_AUTO[리서처<br/>자동 선제 §A]
+
+    ANALYST --> SSOT_MERGE[merge_external_evidence.py<br/>SSOT 통합]
+    PLANNER --> DISPATCH[dispatch_research_requests.py<br/>리서처 일괄 §B]
+    RES_AUTO --> SSOT_MERGE
+    DISPATCH --> SSOT_MERGE
+
+    SSOT_MERGE --> SSOT_OK[ssot_merged.json]
+    SSOT_OK --> OUTLINE[사용자 목차 승인]
+
+    OUTLINE --> WRITER_CH1[작성자: ch01]
+    WRITER_CH1 --> USER_CH1{사용자<br/>승인?}
+    USER_CH1 -->|승인| WRITER_CHN[작성자: chNN]
+    USER_CH1 -->|거절| WRITER_CH1
+    WRITER_CHN --> WRITER_DONE[모든 챕터 완료]
+
+    WRITER_DONE --> REVISER[수정자 정제]
+    REVISER --> REVIEW_FACT[리뷰어 + 팩트체커<br/>병렬]
+    REVIEW_FACT --> REVIEW_OK{모두 통과?}
+    REVIEW_OK -->|fail| WRITER_CHN
+    REVIEW_OK -->|partial| USER_DECIDE[사용자 결정]
+    USER_DECIDE --> WRITER_CHN
+    REVIEW_OK -->|pass| GRAPHER[그래퍼<br/>1차+2차 pass]
+
+    GRAPHER --> MERGE[merge_chapter_drafts.py<br/>final_report.json]
+    MERGE --> CONVERTER[컨버터<br/>HWPX 변환]
+    CONVERTER --> CHECKER[체커<br/>렌더링+단락품질]
+    CHECKER --> QUALITY{단락품질<br/>OK?}
+    QUALITY -->|위반| AUTO_ROUND[auto_quality_round<br/>max 3회]
+    AUTO_ROUND --> WRITER_CHN
+    QUALITY -->|pass| FINAL[final_report.hwpx]
+    FINAL --> END([사용자 전달])
+
+    classDef agent fill:#e3f2fd,stroke:#1565c0,color:#000;
+    classDef user fill:#ffe0b2,stroke:#bf360c,color:#000;
+    classDef helper fill:#fce4ec,stroke:#ad1457,color:#000;
+    classDef decision fill:#fff9c4,stroke:#827717,color:#000;
+    class STYLER,ANALYST,PLANNER,RES_AUTO,WRITER_CH1,WRITER_CHN,REVISER,REVIEW_FACT,GRAPHER,CONVERTER,CHECKER agent;
+    class Q,USER_CH1,USER_DECIDE,OUTLINE user;
+    class SSOT_MERGE,DISPATCH,MERGE helper;
+    class CHECK_HWPX,REVIEW_OK,QUALITY decision;
+  </div>
+</section>
+
+<section id="sequence">
+  <h2>6. 시퀀스 다이어그램 (상세)</h2>
+
+  <h3>6.1 초기 단계 (요구사항~SSOT 확정)</h3>
+  <div class="mermaid">
+sequenceDiagram
+    participant U as 사용자
+    participant O as 오케스트레이터
+    participant ST as 스타일러
+    participant DA as 자료분석가
+    participant RS as 리서처
+    participant PL as 플래너
+    participant H as 헬퍼
+
+    U->>O: 요청 + 자료
+    O->>U: grill_me 12항목 인터뷰
+    U-->>O: 결정사항 (목적·제목·결론·범위)
+    O->>O: 보고서 폴더 + 00_sources/ 복사
+    Note over O,U: agent_messages.jsonl 시작
+
+    par 병렬 dispatch
+        O->>ST: Agent(스타일러, HWPX 경로)
+        ST-->>O: <sample>_style.json
+    and
+        O->>DA: Agent(자료분석가)
+        DA-->>O: analyst_ssot_candidates.json
+        DA->>O: kind:deliverable "SSOT 71건"
+    and
+        O->>PL: Agent(플래너)
+        PL-->>O: outline + ssot_schema + research_requests
+    end
+
+    Note over O,RS: §A 선제 + §B 일괄
+    O->>RS: kind:request (needs_check 항목)
+    RS->>RS: korean-law MCP / KOSIS / fetch_*
+    RS-->>O: external_ssot_evidence.json
+    RS->>O: kind:deliverable
+
+    O->>H: merge_external_evidence.py
+    H-->>O: ssot_merged.json (canonical)
+    O->>H: update_context_bridge.py
+    H-->>O: context_bridge.{json,md}
+  </div>
+
+  <h3>6.2 작성·수정·검수 단계 (챕터별 사용자 게이트)</h3>
+  <div class="mermaid">
+sequenceDiagram
+    participant U as 사용자
+    participant O as 오케스트레이터
+    participant W as 작성자
+    participant M as 수정자
+    participant R as 리뷰어
+    participant F as 팩트체커
+
+    O->>U: 목차 + 챕터별 작성 방향
+    U-->>O: 목차 승인
+
+    loop 각 챕터 (ch01..chNN)
+        O->>W: Agent(작성자, 챕터=chXX, ssot_merged)
+        W-->>O: draft_chXX_*.json
+        W->>O: kind:deliverable
+
+        O->>U: 챕터 검수 요청
+        alt 사용자 승인
+            U-->>O: approved
+            O->>W: 다음 챕터 dispatch
+        else 사용자 거절
+            U-->>O: revision_requested + 사유
+            O->>W: 동일 챕터 재작성 (max 3회)
+        end
+    end
+
+    Note over O: 모든 챕터 승인 후
+    O->>M: Agent(수정자, all chapters)
+    M->>M: diff_chapters.py (수치 변경 검출)
+    M-->>O: revised_chXX_*.json + revision_log.md
+
+    par 병렬 검수
+        O->>R: Agent(리뷰어, revised)
+        R-->>O: reviewer_findings.json (verdict)
+    and
+        O->>F: Agent(팩트체커, revised + ssot_merged)
+        F-->>O: factcheck_corrections.json
+    end
+
+    alt verdict=pass
+        O->>O: 다음 단계 (그래퍼)
+    else verdict=partial
+        O->>U: AskUserQuestion (partial 결정)
+        U-->>O: 결정
+    else verdict=fail
+        O->>W: 재작성 dispatch
+    end
+  </div>
+
+  <h3>6.3 변환·체커 단계</h3>
+  <div class="mermaid">
+sequenceDiagram
+    participant O as 오케스트레이터
+    participant G as 그래퍼
+    participant H as 헬퍼
+    participant CV as 컨버터
+    participant CH as 체커
+    participant U as 사용자
+
+    Note over O,G: 1차 pass
+    O->>G: Agent(그래퍼, revised + tables)
+    G-->>O: grapher_patch.json (table decoration + chart_candidates)
+    O->>U: chart_decision 사용자 확인
+
+    U-->>O: approve/skip/defer 결정
+    Note over O,G: 2차 pass (approve만)
+    O->>G: Agent(그래퍼, approved charts)
+    G-->>O: charts/<id>.{pptx,png,json}
+
+    O->>H: merge_chapter_drafts.py
+    H-->>O: 05_final/final_report.json
+
+    O->>H: check_converter_args.py (사전 검증)
+    O->>CV: Agent(컨버터, final_report.json, style.json)
+    CV-->>O: final_report.hwpx + conversion_page_change_report
+    CV-->>O: *_provenance_trace.json + style_mapping_report.md
+
+    O->>CH: Agent(체커, HWPX)
+    CH->>CH: render_hwpx.py (LibreOffice/weasyprint/XML fallback)
+    CH->>CH: check_paragraph_quality.py (F1~F5)
+
+    alt 단락 품질 위반
+        CH->>O: auto_enter_quality_round
+        Note over O,CH: max 3회
+        O->>W: patch JSON 작성 dispatch
+    else 모두 통과
+        CH-->>O: checker_report.md + render_output/
+        O->>U: 최종 HWPX 전달
+    end
+  </div>
+</section>
+
+<section id="files">
+  <h2>7. 파일 기반 통신 — 폴더 구조와 산출물</h2>
+
+  <div class="mermaid">
+flowchart LR
+    subgraph 사용자_입력
+        S00[00_sources/<br/>원천자료]
+        S01[01_requirements/<br/>requirements_decisions.md<br/>user_qa_log.md]
+    end
+
+    subgraph 분석_단계
+        S02_ssot[02_agent_notes/<br/>analyst_ssot_candidates.json<br/>external_ssot_evidence.json<br/>ssot_merged.json]
+        S02_meta[02_agent_notes/<br/>planner_outline.json<br/>planner_instructions.md<br/>ssot_schema.json<br/>&lt;sample&gt;_style.json]
+        S02_log[02_agent_notes/<br/>agent_messages.jsonl<br/>context_bridge.json]
+    end
+
+    subgraph 작성_단계
+        S03[03_chapter_drafts/<br/>draft_chXX_*.json<br/>revised_chXX_*.json<br/>revision_log.md]
+    end
+
+    subgraph 검수_단계
+        S04[04_reviews/<br/>reviewer_findings.json<br/>factcheck_corrections.json<br/>grapher_patch.json<br/>checker_report.md]
+    end
+
+    subgraph 최종_산출
+        S05[05_final/<br/>final_report.json<br/>final_report.hwpx<br/>charts/&lt;id&gt;.pptx,png,json<br/>render_output/]
+    end
+
+    S00 --> S02_ssot
+    S01 --> S02_meta
+    S02_ssot --> S03
+    S02_meta --> S03
+    S03 --> S04
+    S04 --> S05
+    S02_log -.모든 단계.-> S05
+
+    classDef in fill:#fff8e1,stroke:#f59e0b;
+    classDef analyze fill:#e3f2fd,stroke:#1565c0;
+    classDef write fill:#f3e5f5,stroke:#6a1b9a;
+    classDef review fill:#fce4ec,stroke:#ad1457;
+    classDef out fill:#e8f5e9,stroke:#2e7d32;
+    class S00,S01 in;
+    class S02_ssot,S02_meta,S02_log analyze;
+    class S03 write;
+    class S04 review;
+    class S05 out;
+  </div>
+
+  <h3>7.1 파일별 SoR (Source of Record)</h3>
+  <table>
+    <thead><tr><th>파일</th><th>생성자</th><th>소비자</th><th>SoR 정책</th></tr></thead>
+    <tbody>
+      <tr><td><code>ssot_merged.json</code></td><td>오케스트레이터 헬퍼 (merge_external_evidence.py)</td><td>작성자·수정자·리뷰어·팩트체커</td><td><strong>P-025</strong>: 우선. fallback = external_ssot_evidence</td></tr>
+      <tr><td><code>analyst_ssot_candidates.json</code></td><td>자료분석가</td><td>merge_external_evidence (입력만)</td><td>한 번 산출, 수정 금지</td></tr>
+      <tr><td><code>external_ssot_evidence.json</code></td><td>리서처</td><td>merge_external_evidence</td><td>append-only</td></tr>
+      <tr><td><code>draft_chXX_*.json</code></td><td>작성자</td><td>수정자, 오케스트레이터</td><td>chapter_id 의무, paragraph_id 의무</td></tr>
+      <tr><td><code>revised_chXX_*.json</code></td><td>수정자</td><td>리뷰어·팩트체커·그래퍼·헬퍼</td><td>수치/날짜 보존 의무</td></tr>
+      <tr><td><code>final_report.json</code></td><td>merge_chapter_drafts.py (헬퍼)</td><td>컨버터</td><td>컨버터 단독 입력</td></tr>
+      <tr><td><code>final_report.hwpx</code></td><td>컨버터</td><td>체커·사용자</td><td>최종 산출물</td></tr>
+      <tr><td><code>agent_messages.jsonl</code></td><td>모든 에이전트</td><td>모든 에이전트 + 사용자</td><td>append-only, portalocker</td></tr>
+      <tr><td><code>context_bridge.{json,md}</code></td><td>update_context_bridge.py (헬퍼)</td><td>모든 에이전트 (작업 시작 시 read)</td><td>derivative view, 자동 재생성</td></tr>
+      <tr><td><code>hp_memo_skill.md</code></td><td>(고정)</td><td>모든 메모 작성 에이전트</td><td><strong>P-023</strong>: Kind 권한 단일 SoR</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="messages">
+  <h2>8. 메시지 기반 통신 — agent_messages.jsonl</h2>
+
+  <h3>8.1 이벤트 스키마</h3>
+  <pre style="background:#f0f3f7;padding:14px;border-radius:6px;font-size:12px;overflow-x:auto;"><code>{
+  "ts": "2026-05-27T10:23:45.123+09:00",
+  "from": "자료분석가",
+  "to": "오케스트레이터",
+  "kind": "deliverable | request | decision | warning | error | user_question | user_answer",
+  "subject": "SSOT 후보 71건 제출",
+  "refs": {
+    "files": ["02_agent_notes/analyst_ssot_candidates.json"],
+    "json_paths": ["$.ssot_candidates[*]"],
+    "related_event_id": "evt_2026...",
+    "request_id": "RR-003",
+    "ssot_keys": ["ssot_birth_rate_2024"]
+  },
+  "summary": "원천자료 9개 파일에서 SSOT 후보 71건 추출. 충돌 3건은 needs_check.",
+  "decision_basis": "source_validation_checklist §2 통과",
+  "event_id": "evt_2026-05-27T10:23:45.123_자료분석가"
+}</code></pre>
+
+  <h3>8.2 7가지 kind 정의</h3>
+  <table>
+    <thead><tr><th>kind</th><th>의미</th><th>예시</th><th>발행 주체</th></tr></thead>
+    <tbody>
+      <tr><td><code>deliverable</code></td><td>산출물 제출 완료</td><td>"수정자 정제 JSON 제출"</td><td>모든 에이전트</td></tr>
+      <tr><td><code>request</code></td><td>다른 에이전트에 작업 요청</td><td>"리서처 도움 요청 — 출산율 통계"</td><td>오케스트레이터, 작성자(리서처)</td></tr>
+      <tr><td><code>decision</code></td><td>의사결정 기록</td><td>"chart_decision: approve (ch02)"</td><td>오케스트레이터</td></tr>
+      <tr><td><code>warning</code></td><td>경고·확인 필요</td><td>"의료기관 접근성 31% vs 83% 충돌"</td><td>팩트체커, 체커</td></tr>
+      <tr><td><code>error</code></td><td>실패·블로킹</td><td>"PermissionError on final_report.hwpx"</td><td>모든 에이전트</td></tr>
+      <tr><td><code>user_question</code></td><td>사용자 질문 시점</td><td>"의안번호 채번 시점 확인"</td><td>오케스트레이터 (자동 발행 헬퍼 포함)</td></tr>
+      <tr><td><code>user_answer</code></td><td>사용자 응답 기록</td><td>"의결 확정 후 채번"</td><td>오케스트레이터</td></tr>
+    </tbody>
+  </table>
+
+  <h3>8.3 안전성 보장 (P-006 + P-018)</h3>
+  <ul>
+    <li><strong>portalocker</strong> 우선 + OS-native fallback (msvcrt.locking / fcntl.flock) → Windows·Posix 모두 동시성 안전</li>
+    <li><strong>atomic write</strong> (tempfile + os.replace + fsync) → 부분 파일 방지</li>
+    <li><strong>event_id ms 단위</strong> + actor당 카운터 → 충돌 회피</li>
+    <li><strong>append_agent_message.py 헬퍼 의무 사용</strong> → 직접 file append 금지</li>
+  </ul>
+</section>
+
+<section id="statemachine">
+  <h2>9. 챕터 상태머신 (user_review_status)</h2>
+
+  <div class="mermaid">
+stateDiagram-v2
+    [*] --> draft : 작성자 시작
+    draft --> pending_user_review : 작성자 완료
+    pending_user_review --> approved : 사용자 승인
+    pending_user_review --> revision_requested : 사용자 거절
+    pending_user_review --> needs_more_info : 작성자 자료부족
+    revision_requested --> pending_user_review : 작성자 재작성 (max 3)
+    revision_requested --> [*] : 3회 도달 + 사용자 결정
+    needs_more_info --> pending_user_review : 사용자 답변 후
+    approved --> ready_for_convert : promote_chapter_status.py
+    ready_for_convert --> revised : 수정자
+    revised --> reviewed : 리뷰어+팩트체커
+    reviewed --> revision_requested : 후속 거절 (LOOP-003)
+    reviewed --> ready_for_convert : 오케스트레이터 promote
+    ready_for_convert --> auto_quality_round : 체커 위반 검출
+    auto_quality_round --> auto_quality_round : 라운드 N→N+1 (max 3)
+    auto_quality_round --> ready_for_convert : violations 0건
+    auto_quality_round --> [*] : 3회 도달 + 사용자 결정
+    ready_for_convert --> render_quality_round : P-034 blocking 검출 (P-035)
+    render_quality_round --> render_quality_round : 라운드 N→N+1 (max 3)
+    render_quality_round --> ready_for_convert : 시각 결함 0건
+    render_quality_round --> [*] : 3회 도달 + 사용자 결정
+    ready_for_convert --> [*] : 컨버터 진입
+  </div>
+
+  <h3>9.1 전이 권한 (오케스트레이터 단독)</h3>
+  <table>
+    <thead><tr><th>전이</th><th>주체</th><th>헬퍼</th><th>트리거</th></tr></thead>
+    <tbody>
+      <tr><td>draft → pending_user_review</td><td>작성자</td><td>(직접)</td><td>챕터 완성</td></tr>
+      <tr><td>pending_user_review → approved/revision_requested/needs_more_info</td><td>오케스트레이터</td><td>(사용자 답변 기반)</td><td>AskUserQuestion</td></tr>
+      <tr><td>approved → ready_for_convert</td><td>오케스트레이터</td><td><code>promote_chapter_status.py</code></td><td>모든 챕터 approved</td></tr>
+      <tr><td>ready_for_convert ↔ auto_quality_round</td><td>오케스트레이터</td><td><code>promote_chapter_status.py --auto-enter</code></td><td>체커 violations</td></tr>
+      <tr><td>auto_quality_round → auto_quality_round</td><td>오케스트레이터</td><td><code>--round-count N</code></td><td>다음 라운드</td></tr>
+      <tr><td>ready_for_convert ↔ render_quality_round</td><td>오케스트레이터</td><td><code>promote_chapter_status.py --from ready_for_convert --to render_quality_round</code></td><td>P-034 시각 결함 blocking (P-035)</td></tr>
+      <tr><td>render_quality_round → render_quality_round</td><td>오케스트레이터</td><td><code>--round-count N</code></td><td>P-035 다음 재빌드 라운드 (max 3)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="scenarios">
+  <h2>10. 시나리오별 통신 흐름</h2>
+
+  <h3>10.1 시나리오: 외부 자료 수집 거부 (P-010)</h3>
+  <div class="mermaid">
+sequenceDiagram
+    participant U as 사용자
+    participant O as 오케스트레이터
+    participant DA as 자료분석가
+    participant H as 헬퍼
+
+    O->>U: grill_me 외부 자료 수집 허용?
+    U-->>O: 거부 (denied)
+    O->>O: research_consent.json 생성<br/>{consent_status: denied}
+    O->>O: kind:decision "외부 수집 거부"
+
+    O->>DA: Agent(자료분석가)
+    DA-->>O: analyst_ssot_candidates.json<br/>(needs_check 잔존)
+
+    O->>H: dispatch_research_requests.py<br/>--user-consent denied
+    H->>H: 모든 요청 → skipped_by_user
+    H->>H: status: ready_to_write=true
+
+    O->>H: merge_external_evidence.py<br/>--external-disabled
+    H->>H: needs_check 항목 → user_must_decide<br/>외부 증거 trust_level → tertiary 강등
+    H-->>O: ssot_merged.json
+
+    Note over O: 작성자는 trust_level: tertiary로 본문 작성
+  </div>
+
+  <h3>10.2 시나리오: 작성자 자료 부족 → 리서처 요청형 호출</h3>
+  <div class="mermaid">
+sequenceDiagram
+    participant W as 작성자
+    participant O as 오케스트레이터
+    participant R as 리서처
+    participant H as 헬퍼
+
+    W->>W: 본문 paragraph 작성 중<br/>SSOT 누락 발견
+    W->>W: provenance: [{trust_level:needs_check,<br/>note:"리서처 요청 중"}] placeholder
+    W->>O: kind:request "리서처 도움 요청"<br/>refs:{ssot_keys, sections, 필요 출처}
+
+    Note over W: 작성자는 다른 단락 계속 작성 (non-blocking)
+
+    O->>R: Agent(리서처, refs.related_event_id)
+    R->>R: korean-law / KOSIS / fetch
+    R-->>O: external_ssot_evidence.json (갱신)
+    R->>O: kind:deliverable "회신 완료"
+
+    O->>H: merge_external_evidence.py (재실행)
+    O->>H: update_context_bridge.py
+
+    Note over W: 작성자는 다음 라운드 시작 시<br/>ssot_merged.json 재read
+  </div>
+
+  <h3>10.3 시나리오: 단락 품질 위반 → auto_quality_round</h3>
+  <div class="mermaid">
+sequenceDiagram
+    participant CH as 체커
+    participant O as 오케스트레이터
+    participant W as 작성자
+
+    CH->>CH: check_paragraph_quality.py<br/>F1~F5 검수
+    CH->>CH: final_report_para_quality.json<br/>(violations 발견)
+    CH->>O: kind:warning "단락 품질 위반 N건"
+
+    O->>O: promote_chapter_status.py --auto-enter<br/>(ready_for_convert → auto_quality_round)
+    O->>W: Agent(작성자, violations + patch 작성)
+    W-->>O: 03_chapter_drafts/quality_round_NN/patches/*.json
+
+    O->>O: merge_chapter_drafts.py --include-quality-round
+    O->>CH: Agent(체커, 재검수)
+
+    alt violations 0건
+        CH-->>O: status: passed
+        O->>O: promote (auto_quality_round → ready_for_convert)
+    else 3회 도달
+        O->>U: AskUserQuestion (승인/반려/연장)
+    end
+  </div>
+
+  <h3>10.4 시나리오: 렌더링 시각 결함 → render_quality_round (P-035)</h3>
+  <div class="mermaid">
+sequenceDiagram
+    participant CH as 체커
+    participant O as 오케스트레이터
+    participant CV as 컨버터
+    participant W as 작성자
+    participant G as 그래퍼
+    participant U as 사용자
+
+    CH->>CH: render_hwpx.py (P-033 기본 가동)
+    alt 의존성 누락
+        CH->>O: exit 4 + missing_packages=...
+        O->>U: AskUserQuestion (설치/건너뛰기/중단)
+        U-->>O: 결정
+    end
+    CH->>CH: validate_render_output.py (P-034 5개 체크)
+    CH-->>O: render_checklist_report.{json,md}
+    alt blocking 위반 있음
+        O->>O: promote (ready_for_convert → render_quality_round)
+        O->>O: dispatch by item_type
+        par 위반 유형별 patch 작성
+            O->>CV: empty_page/text_overlap/table_overflow
+            O->>W: truncation/layout_failure
+            O->>G: table_overflow/text_overlap
+        end
+        Note over O: render_fix_patch_round_NN.json
+        O->>O: merge_chapter_drafts.py + generate_hwpx.py 재실행
+        O->>CH: validate_render_output.py 재실행
+        alt 위반 0건
+            CH-->>O: status: passed
+            O->>O: promote (render_quality_round → ready_for_convert)
+        else 3회 도달
+            O->>U: AskUserQuestion (승인/반려/연장)
+        end
+    end
+  </div>
+</section>
+
+<section id="helpers">
+  <h2>11. 헬퍼 자동 chain (오케스트레이터 책임)</h2>
+
+  <div class="mermaid">
+flowchart LR
+    DISP[dispatch_research_requests.py] --> ME[merge_external_evidence.py]
+    ME --> UCB[update_context_bridge.py]
+    UCB --> RES[(context_bridge.json,md)]
+
+    MCD[merge_chapter_drafts.py] --> UCB
+
+    PROM[promote_chapter_status.py] --> RLOG[(revision_log.md)]
+    PROM --> AM[(agent_messages.jsonl)]
+
+    AC[apply_corrections.py] --> RLOG
+    AC --> AM
+
+    DIFF[diff_chapters.py] --> DR[(diff_report.json)]
+
+    classDef helper fill:#fce4ec,stroke:#ad1457;
+    classDef output fill:#e8f5e9,stroke:#2e7d32;
+    class DISP,ME,UCB,MCD,PROM,AC,DIFF helper;
+    class RES,RLOG,AM,DR output;
+  </div>
+
+  <h3>11.1 헬퍼 카탈로그 (99_tools/)</h3>
+  <table>
+    <thead><tr><th>헬퍼</th><th>역할</th><th>호출 시점</th><th>자동 chain 대상</th></tr></thead>
+    <tbody>
+      <tr><td><code>append_agent_message.py</code></td><td>agent_messages.jsonl append (portalocker + atomic)</td><td>모든 에이전트</td><td>—</td></tr>
+      <tr><td><code>dispatch_research_requests.py</code></td><td>plansner_research_requests → 리서처 dispatch</td><td>플래너 산출 후</td><td>→ merge_external_evidence → update_context_bridge</td></tr>
+      <tr><td><code>merge_external_evidence.py</code></td><td>analyst + external → ssot_merged.json</td><td>리서처 회신 후, 거부 시</td><td>→ update_context_bridge</td></tr>
+      <tr><td><code>update_context_bridge.py</code></td><td>derivative view 갱신 (모든 자산 통합)</td><td>각 단계 종료부</td><td>—</td></tr>
+      <tr><td><code>merge_chapter_drafts.py</code></td><td>revised_chXX + grapher_patch → final_report.json</td><td>컨버터 호출 직전</td><td>→ update_context_bridge</td></tr>
+      <tr><td><code>promote_chapter_status.py</code></td><td>챕터 상태 전이 (7개 허용)</td><td>승인 후, auto_quality_round 진입</td><td>→ revision_log + agent_messages</td></tr>
+      <tr><td><code>apply_corrections.py</code></td><td>factcheck_corrections status=applied 기록</td><td>수정자 적용 후</td><td>→ revision_log + agent_messages</td></tr>
+      <tr><td><code>diff_chapters.py</code></td><td>draft↔revised diff + 수치 변경 검출</td><td>수정자 산출 후</td><td>→ diff_report.json</td></tr>
+      <tr><td><code>check_converter_args.py</code></td><td>컨버터 호출 직전 인자 검증</td><td>컨버터 dispatch 전</td><td>—</td></tr>
+      <tr><td><code>load_ssot.py</code></td><td>ssot_merged 우선 + fallback (P-025)</td><td>모든 ssot read</td><td>—</td></tr>
+      <tr><td><code>migrate_notes_to_provenance.py</code></td><td>1회 마이그레이션 (legacy 데이터)</td><td>v14 → v15 시</td><td>→ revision_log</td></tr>
+      <tr><td><code>validate_analyst_inventory.py</code></td><td>자료분석가 §1~§3 자동 검증</td><td>자료분석가 산출 후</td><td>→ analyst_validation_report</td></tr>
+      <tr><td><code>verify_sums.py</code></td><td>표 합계·단위 검산</td><td>표 데이터 검증 시</td><td>—</td></tr>
+      <tr><td><code>build_chart_pptx.py</code></td><td>차트 메타 → PPT 생성</td><td>그래퍼 2차 pass</td><td>—</td></tr>
+      <tr><td><code>render_hwpx.py</code></td><td>HWPX → PDF/PNG 렌더링</td><td>체커 단계</td><td>—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="policy">
+  <h2>12. 정책 SoR 35종 (decisions.md)</h2>
+
+  <div class="callout callout-green">
+    <strong>모든 에이전트는 다음 정책을 SoR로 따른다.</strong> 본 정책은 사용자 사전 결정으로 확정되었으며, 변경 시 decisions.md 갱신 + 변경 이력 기록 필수.
+  </div>
+
+  <table>
+    <thead><tr><th>P-ID</th><th>카테고리</th><th>결정 요약</th></tr></thead>
+    <tbody>
+      <tr><td>P-001</td><td>schema</td><td><strong>trust_level 4등급</strong> (verified/primary/secondary/tertiary)로 통일</td></tr>
+      <tr><td>P-002</td><td>schema</td><td>스타일러 키 <code>definition_xml</code> 통일</td></tr>
+      <tr><td>P-003</td><td>schema</td><td>패치 경로 <strong>chart_id/table_id/paragraph_id 기반</strong> 매칭 (json_path 폐기)</td></tr>
+      <tr><td>P-004</td><td>state</td><td>approved → ready_for_convert 강제 전이 헬퍼 (promote_chapter_status.py)</td></tr>
+      <tr><td>P-005</td><td>schema</td><td>status enum dispatcher 6값 통일</td></tr>
+      <tr><td>P-006</td><td>tool</td><td><strong>portalocker + OS-native fallback</strong>. 미설치 시 사용자 1회 질의</td></tr>
+      <tr><td>P-007</td><td>model</td><td>단순 = sonnet-4-6/gpt-5.4, 복잡 = opus-4-7/gpt-5.5</td></tr>
+      <tr><td>P-008</td><td>threshold</td><td>revision_requested 최대 3회 + 강제 사용자 결정</td></tr>
+      <tr><td>P-009</td><td>schema</td><td><strong>paragraph.provenance[] 단일 SoR</strong> (출처)</td></tr>
+      <tr><td>P-010</td><td>permission</td><td>거부 시 외부 자료 keep + tertiary 강등</td></tr>
+      <tr><td>P-011</td><td>permission</td><td>법령: 자료분석가 1차 추출 + 리서처 최신성 검증</td></tr>
+      <tr><td>P-012</td><td>permission</td><td>chart_candidates 그래퍼 단독, 작성자는 &lt;&lt;CHART:&gt;&gt; 마커만</td></tr>
+      <tr><td>P-013</td><td>tool</td><td>전 도구 <code>--report-dir</code> 인자 통일</td></tr>
+      <tr><td>P-014</td><td>policy</td><td>HTTPS 우선 + <code>--allow-http</code> 플래그 강제</td></tr>
+      <tr><td>P-015</td><td>tool</td><td>render_hwpx <code>--auto-install</code> 옵션화 + XML fallback</td></tr>
+      <tr><td>P-016</td><td>schema</td><td>chart_decision enum 엄격 (approve/skip/defer)</td></tr>
+      <tr><td>P-017</td><td>threshold</td><td>evidence_excerpt 400자 + truncate + 원본 보존</td></tr>
+      <tr><td>P-018</td><td>tool</td><td>atomic write + ms event_id + actor 카운터</td></tr>
+      <tr><td>P-019</td><td>schema</td><td><code>source_copy_inventory.md</code>로 분리 (MD/JSON 충돌 해소)</td></tr>
+      <tr><td>P-020</td><td>schema</td><td>notes/system_notes 작성 시점 결정 (사후 이동 금지)</td></tr>
+      <tr><td>P-021</td><td>schema</td><td>planner summary 6키 표준 명시</td></tr>
+      <tr><td>P-022</td><td>policy</td><td>korean-law MCP 미연결 시 정부 사이트 fallback + primary 강등</td></tr>
+      <tr><td>P-023</td><td>permission</td><td><strong>hp_memo_skill.md 단일 SoR</strong>. kind=provenance 강제 라우팅</td></tr>
+      <tr><td>P-024</td><td>permission</td><td>factcheck corrections: 수정자 적용 + 오케스트레이터 기록</td></tr>
+      <tr><td>P-025</td><td>policy</td><td><code>ssot_merged.json</code> 우선 + external_ssot_evidence fallback</td></tr>
+      <tr><td>P-026</td><td>schema</td><td>appendices/meta 최초 등장 우선</td></tr>
+      <tr><td>P-027</td><td>tool</td><td>context_bridge derivative view 통합 확장</td></tr>
+      <tr><td>P-028</td><td>policy</td><td>한글 식별자 전면 지원 (<code>[\w가-힣]+</code>)</td></tr>
+      <tr><td>P-029</td><td>schema</td><td>role 키 전체 SoR 표 명세 + borderFill 포함</td></tr>
+      <tr><td>P-030</td><td>policy</td><td>사용자 우선 + 가이드라인 위반 시 경고</td></tr>
+      <tr><td>P-031</td><td>policy</td><td>스타일러 입력 = <code>보고서서식/</code>만 (자료분석가는 <code>00_sources/</code>만)</td></tr>
+      <tr><td>P-032</td><td>tool</td><td><strong>spacing 사전 검증</strong> — 컨버터 호출 직전 <code>validate_spacing.py</code> 의무 실행 (linespacing ±20%, paraSpacing ≠ 0 등 5종)</td></tr>
+      <tr><td>P-033</td><td>tool</td><td><strong>렌더링 기본 가동</strong> — 의존성 누락 시 <code>render_hwpx.py exit 4</code> + 오케스트레이터가 1회 AskUserQuestion(설치/건너뛰기/중단). P-015 보완</td></tr>
+      <tr><td>P-034</td><td>tool</td><td><strong>렌더링 5개 시각 체크리스트</strong> — <code>validate_render_output.py</code>로 empty_page/truncation/text_overlap/table_overflow/layout_failure 자동 분류</td></tr>
+      <tr><td>P-035</td><td>state</td><td><strong>시각 결함 자동 재빌드·재검수 사이클</strong> — <code>render_quality_round</code> 상태 추가 (max 3회, P-008 일관)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="ai-usage">
+  <h2>13. 다른 AI가 본 시스템과 작업할 때 참고 사항</h2>
+
+  <div class="callout callout-blue">
+    <strong>본 시스템은 Subagents 모드(Agent 도구 + 파일 기반 통신) 전용입니다.</strong> Team agents 모드를 시도하지 마세요.
+  </div>
+
+  <h3>13.1 작업 시작 절차</h3>
+  <ol>
+    <li><code>context_bridge.{json,md}</code> 먼저 read하여 현재 상태 파악</li>
+    <li><code>agent_messages.jsonl</code>에서 가장 최근 N건 이벤트 확인</li>
+    <li><code>decisions.md</code> (Phase A 정책 30종 + P-031~P-035) 읽기</li>
+    <li>자신이 read해야 할 파일 (위 통신 매트릭스 참조) 만 read. 다른 에이전트 산출물은 수정 금지.</li>
+    <li>작업 시작 시 <code>agent_messages.jsonl</code>에 <code>kind: deliverable</code> 또는 <code>request</code> 이벤트의 <code>event_id</code>를 <code>refs.related_event_id</code>로 가리키며 시작 로그 1건 남김</li>
+    <li><strong>P-031 SoR — 입력 경로 분리</strong>: <strong>스타일러는 <code>보고서서식/</code>만</strong>, <strong>자료분석가는 <code>00_sources/</code>만</strong> 스캔. 동일 HWPX를 두 용도로 쓰려면 사용자가 두 폴더에 명시적으로 각각 복사. 다른 에이전트도 두 경로의 책임 분리를 위반하지 않음.</li>
+  </ol>
+
+  <h3>13.2 작업 종료 절차</h3>
+  <ol>
+    <li>자기 폴더(<code>02_agent_notes/</code> 또는 <code>03_chapter_drafts/</code> 또는 <code>04_reviews/</code> 또는 <code>05_final/</code>)에 산출물 쓰기</li>
+    <li><code>append_agent_message.py</code> 헬퍼로 <code>kind: deliverable</code> 이벤트 발행 (refs.files에 산출물 경로)</li>
+    <li>오케스트레이터에게 결과 반환 (Agent 도구의 반환 메시지)</li>
+    <li>오케스트레이터가 자동 chain (merge_external_evidence → update_context_bridge 등) 실행</li>
+  </ol>
+
+  <h3>13.3 금지 사항</h3>
+  <ul>
+    <li><strong>다른 에이전트 산출물 직접 수정 금지</strong> — patch JSON으로 자기 폴더에 생성하고 오케스트레이터가 merge</li>
+    <li><strong>다른 에이전트에 직접 통신 금지</strong> — 항상 오케스트레이터 경유 (<code>kind: request</code> 이벤트)</li>
+    <li><strong>agent_messages.jsonl 직접 file append 금지</strong> — 반드시 <code>append_agent_message.py</code> 사용</li>
+    <li><strong>사용자와 직접 대화 금지</strong> — 오케스트레이터만 사용자 게이트 사용</li>
+    <li><strong>chapter_id/paragraph_id 누락 금지</strong> — P-003 SoR (id 기반 매칭 표준)</li>
+    <li><strong>notes/system_notes 사후 이동 금지</strong> — P-020 SoR</li>
+    <li><strong>trust_level 어휘 confidence/high 사용 금지</strong> — P-001 SoR (4등급만)</li>
+    <li><strong>json_path 형식 patch 사용 금지</strong> — P-003 SoR (id 기반)</li>
+  </ul>
+
+  <h3>13.4 부분 재실행 시</h3>
+  <ul>
+    <li>오케스트레이터가 영역별 fixer를 Agent 도구로 호출</li>
+    <li>변경 챕터만 <code>merge_chapter_drafts.py --incremental --allow-approved</code> 사용</li>
+    <li>chapter_num은 자동 부여 (파일명 정규식)</li>
+    <li>v2/v3 suffix는 mtime 최신만 선택</li>
+  </ul>
+
+  <h3>13.5 추가 결함 발견 시</h3>
+  <ul>
+    <li><code>_work/defect_triage/defect_tracker.json</code>의 records[]에 추가</li>
+    <li>오케스트레이터가 영역 판정 후 해당 fixer dispatch</li>
+    <li>새 정책 결정 필요 시 decision-assistant 호출 → decisions.md 갱신 (P-036부터 — P-031~P-035는 입력 경로 분리·spacing 사전 검증·렌더링 기본 가동·5개 시각 체크리스트·재빌드 사이클에 이미 사용됨)</li>
+    <li>수정 완료 후 fix_log.md에 기록</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  생성: 2026-05-27 · 멀티에이전트 v14 통신 흐름 SoR · defect-triage 하네스 기반
+</footer>
+
+<script>
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'default',
+  themeVariables: {
+    primaryColor: '#e3f2fd',
+    primaryTextColor: '#0d47a1',
+    primaryBorderColor: '#1565c0',
+    lineColor: '#666',
+    fontSize: '13px'
+  },
+  flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+  sequence: { useMaxWidth: true, mirrorActors: false, messageFontSize: 12 }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# 멀티에이전트 시스템 v14 — 권장 Python 의존성
+# Phase B-2 SHARED-047 / P-006 SoR
+
+# ─── 필수 권장 (멀티 프로세스 안전성 향상) ────────────────────────
+portalocker>=2.0  # P-006: agent_messages.jsonl·draft JSON 파일 잠금.
+                  # 미설치 시 OS-native fallback (Windows msvcrt / POSIX fcntl) 사용.
+                  # 오케스트레이터는 최초 1회 사용자에게 설치 여부 질의 후 진행.
+
+# ─── 컨버터·체커 의존성 (필요 시 설치) ────────────────────────────
+# rhwp-python   # HWPX → HWP 변환 (P-015: --auto-install 옵션화)
+# pymupdf       # PDF 처리 (변환 후 결과 검증)
+# pillow        # 이미지 처리 (차트 PNG 검수)
+python-pptx>=0.6.21  # HWPX-114: 그래퍼 차트 PPT 생성 (99_tools/build_chart_pptx.py 필수)
+# python-docx   # 검수 보고서 생성 (Phase A 산출물)
+# matplotlib    # 차트 PNG 생성 (그래퍼)
+
+# ─── 외부 자료 수집 의존성 (리서처) ───────────────────────────────
+# requests      # HTTP(S) fetch (P-014: HTTPS 우선)
+# beautifulsoup4  # HTML 파싱
+
+# 설치:
+#   pip install -r requirements.txt
+# 또는 최소 필수만:
+#   pip install portalocker
+
+# ─── Windows PowerShell 환경 설정 (ORCH-029) ───────────────────────
+# 한글 폴더/UTF-8 출력 안정성을 위해 세션 시작 시 1회 적용:
+#   chcp 65001
+#   $env:PYTHONUTF8 = "1"
+#   $env:PYTHONIOENCODING = "utf-8"
+# 영구 적용:
+#   [System.Environment]::SetEnvironmentVariable("PYTHONUTF8", "1", "User")
+#   [System.Environment]::SetEnvironmentVariable("PYTHONIOENCODING", "utf-8", "User")
+# 자세한 내용은 Agent.md §7.3.0 참조.
